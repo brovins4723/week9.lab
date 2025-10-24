@@ -78,25 +78,11 @@ const masterGainNode = new GainNode(liveRingModCtx, { gain: 1. });
 // STUDENT WORK AREA
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+modFreq.connect(modOsc.frequency);
+modOsc.connect(modulationGainNode.gain);
+micNode.connect(modulationGainNode);
+modulationGainNode.connect(masterGainNode);
+masterGainNode.connect(liveRingModCtx.destination);
 
 
 
